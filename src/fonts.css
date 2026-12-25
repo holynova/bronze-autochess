@@ -1,0 +1,13 @@
+@font-face{font-family:digits;font-weight:900;src:url(/fonts/digits.woff2);font-display:swap}
+@font-face{font-family:han;font-weight:900;src:url(/fonts/han.woff2);font-display:swap}
+@font-face{font-family:han1;font-weight:900;src:url(/fonts/han1.woff2);font-display:swap}
+@font-face{font-family:han2;font-weight:900;src:url(/fonts/han2.woff2);font-display:swap}
+@font-face{font-family:han3;font-weight:900;src:url(/fonts/han3.woff2);font-display:swap}
+@font-face{font-family:han4;font-weight:900;src:url(/fonts/han4.woff2);font-display:swap}
+@font-face{font-family:han5;font-weight:900;src:url(/fonts/han5.woff2);font-display:swap}
+@font-face{font-family:han6;font-weight:900;src:url(/fonts/han6.woff2);font-display:swap}
+@font-face{font-family:han7;font-weight:900;src:url(/fonts/han7.woff2);font-display:swap}
+@font-face{font-family:han8;font-weight:900;src:url(/fonts/han8.woff2);font-display:swap}
+@font-face{font-family:han9;font-weight:900;src:url(/fonts/han9.woff2);font-display:swap}
+@font-face{font-family:han10;font-weight:900;src:url(/fonts/han10.woff2);font-display:swap}
+:root{--game:digits,han,han1,han2,han3,han4,han5,han6,han7,han8,han9,han10,"PingFang SC","Microsoft YaHei",sans-serif}

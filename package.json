@@ -1,0 +1,28 @@
+{
+  "name": "bronze-autochess",
+  "version": "0.4.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview",
+    "test": "node --test tests/*.test.ts",
+    "qa": "node scripts/playtest.mjs",
+    "qa-art": "node scripts/check-art.mjs",
+    "balance": "node scripts/balance.mjs",
+    "pack-art": "node scripts/pack-art.mjs",
+    "pack-sfx": "node scripts/pack-sfx.mjs",
+    "demo-sfx": "node scripts/render-sfx.mjs",
+    "qa-sfx": "node scripts/check-mix.mjs"
+  },
+  "devDependencies": {
+    "@fontsource/noto-sans-sc": "^5.3.2",
+    "@fontsource/nunito": "^5.3.1",
+    "playwright": "^1.61.1",
+    "prettier": "3.10.3",
+    "sharp": "^0.34.5",
+    "typescript": "~5.9.3",
+    "vite": "^7.3.0"
+  }
+}

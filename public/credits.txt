@@ -1,0 +1,117 @@
+器灵争霸 · 文物图片来源
+
+图鉴照片均缩放并转为 WebP。每幅图沿用各自标明的许可，卡通立绘和音效另行制作。
+
+museum/you.webp
+青铜方卣 · 约公元前 1250 至 1046 年
+克利夫兰艺术博物馆 · CC0
+https://www.clevelandart.org/art/1963.103
+https://creativecommons.org/publicdomain/zero/1.0/
+
+museum/sword.webp
+铜剑 · 汉代 · 公元前 206 至公元 220 年
+克利夫兰艺术博物馆 · CC0
+https://www.clevelandart.org/art/1915.232
+https://creativecommons.org/publicdomain/zero/1.0/
+
+museum/gu.webp
+青铜觚 · 约公元前 1200 年
+克利夫兰艺术博物馆 · CC0
+https://www.clevelandart.org/art/1960.43
+https://creativecommons.org/publicdomain/zero/1.0/
+
+museum/he.webp
+青铜盉 · 公元前 11 世纪晚期
+大都会艺术博物馆 · CC0
+https://www.metmuseum.org/art/collection/search/42168
+https://creativecommons.org/publicdomain/zero/1.0/
+
+museum/dou.webp
+青铜豆 · 公元前 6 世纪晚期至前 5 世纪早期
+大都会艺术博物馆 · CC0
+https://www.metmuseum.org/art/collection/search/44784
+https://creativecommons.org/publicdomain/zero/1.0/
+
+museum/hu.webp
+青铜壶 · 公元前 5 世纪初
+克利夫兰艺术博物馆 · CC0
+https://www.clevelandart.org/art/1929.984
+https://creativecommons.org/publicdomain/zero/1.0/
+
+museum/fangding.webp
+青铜方鼎 · 商代 · 公元前 13 至 11 世纪
+大都会艺术博物馆 · CC0
+https://www.metmuseum.org/art/collection/search/61326
+https://creativecommons.org/publicdomain/zero/1.0/
+
+museum/ding.webp
+青铜鼎 · 公元前 1200 至 1100 年
+克利夫兰艺术博物馆 · CC0
+https://www.clevelandart.org/art/1960.288
+https://creativecommons.org/publicdomain/zero/1.0/
+
+museum/gui.webp
+方座簋 · 公元前 600 至 500 年
+克利夫兰艺术博物馆 · CC0
+https://www.clevelandart.org/art/1974.73
+https://creativecommons.org/publicdomain/zero/1.0/
+
+museum/yi.webp
+青铜匜 · 公元前 7 至 6 世纪
+大都会艺术博物馆 · CC0
+https://www.metmuseum.org/art/collection/search/53559
+https://creativecommons.org/publicdomain/zero/1.0/
+
+museum/pan.webp
+青铜盘 · 约公元前 8 至 7 世纪
+大都会艺术博物馆 · CC0
+https://www.metmuseum.org/art/collection/search/61311
+https://creativecommons.org/publicdomain/zero/1.0/
+
+museum/jian.webp
+青铜鉴 · 汉代或更早
+大都会艺术博物馆 · CC0
+https://www.metmuseum.org/art/collection/search/61030
+https://creativecommons.org/publicdomain/zero/1.0/
+
+museum/ge.webp
+铜戈 · 约公元前 1600 至 1050 年
+克利夫兰艺术博物馆 · CC0
+https://www.clevelandart.org/art/1937.25
+https://creativecommons.org/publicdomain/zero/1.0/
+
+museum/jue.webp
+青铜爵 · 约公元前 1200 年
+克利夫兰艺术博物馆 · CC0
+https://www.clevelandart.org/art/1960.42
+https://creativecommons.org/publicdomain/zero/1.0/
+
+museum/zhong.webp
+菱纹组钟 · 公元前 4 至 2 世纪
+克利夫兰艺术博物馆 · CC0
+https://www.clevelandart.org/art/1998.77
+https://creativecommons.org/publicdomain/zero/1.0/
+
+museum/fu.webp
+蟠虺纹铜簠 · 战国 · 湖南博物院
+Huangdan2060 · CC0
+https://commons.wikimedia.org/wiki/File:Bronze_Fu_of_Pan-Hui_(Dragon_and_Poisonous_Snake)_Patterns,_Warring_States_period,_Hunan_Museum.jpg
+https://creativecommons.org/publicdomain/zero/1.0/
+
+museum/zun.webp
+妇好鸮尊 · 商代晚期 · 河南博物院
+Greg kf · CC BY-SA 3.0
+https://commons.wikimedia.org/wiki/File:Fuhao_Owl-shaped_bronze_Zun.jpg
+https://creativecommons.org/licenses/by-sa/3.0/
+
+museum/yan.webp
+青铜甗 · 周代
+Editor at Large · CC BY-SA 2.5
+https://commons.wikimedia.org/wiki/File:CMOC_Treasures_of_Ancient_China_exhibit_-_bronze_yan.jpg
+https://creativecommons.org/licenses/by-sa/2.5/
+
+museum/li.webp
+青铜鬲 · 西周
+Editor at Large · CC BY-SA 2.5
+https://commons.wikimedia.org/wiki/File:CMOC_Treasures_of_Ancient_China_exhibit_-_bronze_li.jpg
+https://creativecommons.org/licenses/by-sa/2.5/

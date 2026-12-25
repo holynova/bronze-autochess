@@ -1,0 +1,72 @@
+{
+  "battle": {
+    "seconds": 15,
+    "seed": 237891,
+    "caption": {
+      "description": "A collection of separate polished and very distinct cartoon fantasy battle sound effects. Playful, tactile, short punchy and friendly. Dry, close, high quality mobile game one-shots with clean midrange. One distinct isolated sound then dead silence in each section. Silent background, no crowds, no speech or human sounds, no music, no beats."
+    }
+  },
+  "bell": {
+    "seconds": 3.1,
+    "seed": 127593,
+    "caption": {
+      "description": "A single strike of a wooden mallet on a hanging Chinese bronze ritual chime bell. A full, warm, rounded metallic tone with beautiful natural shimmering bronze overtones. Clean resonant mid pitch lingers for two seconds and decays to silence. Dry close isolated studio sound effect. Just one bell hit. No other sounds, no tune, no music or speech."
+    }
+  },
+  "bronze": {
+    "seconds": 15,
+    "seed": 747011,
+    "caption": {
+      "description": "Pristine sound design assets for an original ancient bronze-themed cartoon tactics game. A foley recording of separate distinct bronze impacts made by different objects. Rich bronze overtones with solid warm thumps beneath, for small phone speakers. Very dry and intimate. Only one foreground event at the start of each section followed by a short natural decay then total silence for the last half second. No human sounds, voices, music, melody, beat, background or ambient noise."
+    }
+  },
+  "flame": {
+    "seconds": 2.4,
+    "seed": 202615,
+    "caption": {
+      "description": "One isolated dramatic magical fire blast for an animated cartoon tank boss attack. An immediate heavy flame whoosh blooms outward and roars briefly, with a little crackle of burning embers as the fire fades fast into silence. Strong midrange for phone speakers. No room, other ambient sounds, voices or music."
+    }
+  },
+  "forge": {
+    "seconds": 2.7,
+    "seed": 983014,
+    "caption": {
+      "description": "A single epic forging strike for upgrading a legendary bronze artifact in a fantasy strategy game. Start instantly with a big, crisp hammer striking thick hot metal on an anvil, bright broad CLANG with a punchy low body and a burst of tiny sizzling sparks. Gorgeous resonant bronze ringing sustains briefly and fades naturally. Isolated, dry studio game effect, no background, no speech, no vocals, no melody or music."
+    }
+  },
+  "grain": {
+    "seconds": 1.9,
+    "seed": 752814,
+    "caption": {
+      "description": "A clean isolated foley one-shot of a generous scoop of uncooked dry rice grains being tipped quickly into a hollow metal rice bowl. Quick lively dry granular rattling patter as hundreds of grains tumble and settle, brittle little taps on metal. Very close crisp tactile sound. A single short action then silence. No water, no music or speech."
+    }
+  },
+  "market": {
+    "seconds": 15,
+    "seed": 318950,
+    "caption": {
+      "description": "Dry professional mobile game UI sound design sample pack. A sequence of separate, punchy tactile cartoon one-shot sound effects with actual digital silence between each. Cozy fantasy market with wooden tiles, bronze coins, jade gems. Close full studio sound, soft rounded transients and fast satisfying attacks, short clean decay. Each section starts with its event, dies away quickly, then a full half second of silence. Only isolated effects, no music, no speaking, no vocalizations, no marketplace background sound."
+    }
+  },
+  "pour": {
+    "seconds": 2.6,
+    "seed": 745342,
+    "caption": {
+      "description": "Close up, crisp isolated foley of water being poured in one continuous arcing stream from a small pitcher into a metal basin. The water starts instantly with a glug, trickles brightly onto the metal, fills with a smooth rippling splatter then ends in a few quick small droplets. Clearly identifiable flowing liquid, magical and satisfying, phone game clarity. Pure dry recording, no other sounds, voices or music."
+    }
+  },
+  "ritual": {
+    "seconds": 15,
+    "seed": 732016,
+    "caption": {
+      "description": "An original collection of isolated, instantly readable close-up foley effects for a playful, polished cartoon strategy game about ancient Chinese bronze vessels. One sound per section, same very close dry studio perspective, dramatic tactile sound with clear crisp transients, light comedic exaggeration. True silence before and after every event, no background noise, no music, no voices or breaths, no narration. Leave the final 0.45 seconds of each section absolutely silent to allow cutting separate one-shots."
+    }
+  },
+  "steam": {
+    "seconds": 1.6,
+    "seed": 192351,
+    "caption": {
+      "description": "The quick satisfying release of pressurized steam when a lid is lifted from a hot bronze cooking steamer. One short airy FSSSH of steam jets upwards and fades to silence. Warm and crisp, close-up isolated foley with no room tone, no human sounds or speech, no music."
+    }
+  }
+}
