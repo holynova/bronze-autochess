@@ -47,9 +47,10 @@ export function menu(
   volume: number,
 ) {
   return (
-    heading('器灵争霸 · v0.4.0') +
+    heading('器灵争霸 · v0.4.1') +
     `<div class="inside">
     <div class="subtitle">第 ${g.round} / 10 回合 · ${waves[g.round - 1]}</div>
+    <nav class="project-links" aria-label="项目链接"><a href="https://github.com/holynova/bronze-autochess" target="_blank" rel="noopener noreferrer">GitHub 源码 ↗</a><a href="/credits.txt" target="_blank" rel="noopener noreferrer">文物图片来源 ↗</a></nav>
     ${row('coin', '招募与合成', '点卡牌招募，长按看技能。三件同名同星的器灵自动合成，最高三星。')}
     ${row('ding', '调整队形', '把鼎、盘放前排，簋、匜放后排。轻点查看，再点收起。拖到空格移动，拖到其他器灵身上交换，也能拖进备战席。')}
     ${row('trophy', '实时排行', '开战后点榜单切换统计。伤害和承伤只算实际扣血，治疗和护盾按实际增加量计算。点头像暂停看技能。')}

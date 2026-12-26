@@ -699,3 +699,15 @@ figcaption a {
   color: #fff2bf;
   margin-top: 0.8cqw;
 }
+
+.project-links {
+  display: flex;
+  justify-content: space-evenly;
+  gap: 2cqw;
+}
+.project-links a {
+  color: #c2eeff;
+  text-underline-offset: 0.6cqw;
+  font-size: 3.45cqw;
+  padding: 1.1cqw 1.6cqw;
+}
