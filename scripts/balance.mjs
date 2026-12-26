@@ -42,7 +42,7 @@ function campaign(seed, sixth, boon, maxRerolls) {
   return { wins: history, roster: onField(g).map((p) => p.kind + p.star) }
 }
 const trials = Number(process.argv[2] ?? 30)
-for (const sixth of ['ge', 'zhong', 'li', 'yan', 'jian', 'jue', 'fu']) {
+for (const sixth of ['ge', 'zhong', 'li', 'yan', 'jing', 'jue', 'dou']) {
   for (const boon of ['music', 'spring', 'feast']) {
     for (const maxRerolls of [0, 2]) {
       const wins = Array(10).fill(0)

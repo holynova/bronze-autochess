@@ -208,60 +208,6 @@ dialog::backdrop {
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 2.55cqw 2.3cqw;
 }
-.collect {
-  height: 26.8cqw;
-  isolation: isolate;
-  border-radius: 2.38cqw;
-  overflow: hidden;
-  background: linear-gradient(#c6e1ff, #eff8ff 45%, #5d9bcc);
-  box-shadow:
-    0 0 0 0.55cqw #0c1933,
-    0 0.75cqw #071524;
-}
-.collect .portrait {
-  inset: 0.7cqw 0.7cqw 5cqw;
-}
-.collect .portrait img {
-  width: 92%;
-  left: 4%;
-  height: 72%;
-  top: 13%;
-  transform: none;
-}
-.collect .role-badge {
-  left: 0.65cqw;
-  right: auto;
-  top: 0.72cqw;
-  background: linear-gradient(135deg, #0c2346de, #0b1c3eb5);
-  border-radius: 1.7cqw 0 1.8cqw;
-  padding: 0 0.95cqw 0.1cqw 0.1cqw;
-  font-size: 2.45cqw;
-  gap: 0.45cqw;
-  line-height: 1;
-}
-.collect .role-badge img {
-  width: 4.25cqw;
-  height: 4.25cqw;
-}
-.collect.unseen .portrait {
-  filter: brightness(0.9) saturate(0.92);
-}
-.collect.unseen .badges {
-  color: #e2ecff;
-}
-.collect .label {
-  position: absolute;
-  bottom: 0.55cqw;
-  left: 0.7cqw;
-  right: 0.7cqw;
-  background: #162b50;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 1.2cqw;
-  padding: 0.58cqw 0.3cqw;
-  border-radius: 0 0 1.75cqw 1.75cqw;
-}
 .collect b,
 .option b {
   font-size: 3.9cqw;
@@ -270,12 +216,6 @@ dialog::backdrop {
 .option small {
   font: 700 2.56cqw var(--body);
   color: #ffe7a6;
-}
-.collect .badges {
-  height: 4.35cqw;
-  bottom: 23.2%;
-  font-size: 2.5cqw;
-  text-shadow: 0 0.4cqw 0 #051630;
 }
 .pair.active {
   box-shadow:
@@ -489,9 +429,6 @@ figcaption a {
   .inside {
     gap: 2.3cqw;
     padding-top: 3.15cqw;
-  }
-  .collect {
-    height: 24cqw;
   }
   .inside p {
     font-size: 3.22cqw;
@@ -712,107 +649,92 @@ figcaption a {
   padding: 1.1cqw 1.6cqw;
 }
 
-/* The era control stays below the dialog title when browsing all chapters. */
-.timeline {
+.guidebook {
   grid-template-columns: minmax(0, 1fr);
-  gap: 3cqw;
+  gap: 4.7cqw;
 }
-.era-nav {
-  display: grid;
-  grid-template-columns: 17cqw 1fr 17cqw;
-  gap: 1.5cqw;
-  position: sticky;
-  top: 14.8cqw;
-  z-index: 2;
-  padding: 2.25cqw 0;
-  background: #30598f;
-  box-shadow: 0 1.1cqw 1cqw #0f234844;
+.guidebook .details-line {
+  margin-bottom: -1.4cqw;
 }
-.era-nav button,
-.era-nav select,
-.compare button {
-  font: 900 3.3cqw var(--game);
-  color: #f7fbff;
-  border: 0.45cqw solid #0b2144;
-  border-radius: 1.8cqw;
-  min-height: 9.6cqw;
-  background: linear-gradient(#5089cb, #2458a4);
-  box-shadow:
-    inset 0 0.5cqw #ffffff40,
-    0 0.46cqw #0b2247;
-}
-.era-nav button:disabled {
-  opacity: 0.5;
-}
-.era-nav select {
-  min-width: 0;
-  padding: 0 1.2cqw;
-  text-align: center;
-  background: #172f57;
-  color: #ffe298;
-  font-size: 3.8cqw;
-}
-.epoch {
-  display: grid;
-  gap: 2.6cqw;
-  margin-bottom: 2.5cqw;
-}
-.time-line {
+.lesson h3 {
   display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 1cqw;
-  background: linear-gradient(90deg, #112d56, #17396966);
-  padding: 1.8cqw 2.3cqw;
-  border-left: 1.1cqw solid #ffcb55;
-  border-radius: 1.1cqw;
-  color: #ffe9ac;
+  align-items: baseline;
+  gap: 2cqw;
+  margin-bottom: 1.9cqw;
 }
-.time-line span {
-  font: 700 2.8cqw var(--body);
-  color: #c7e3ff;
+.lesson small {
+  font: 600 3cqw/1.45 var(--body);
+  color: #dceeff;
+  text-shadow: none;
+  letter-spacing: 0;
 }
-.epoch-body {
+.lesson h3 small {
+  flex: 1;
+}
+.collect {
   display: grid;
-  gap: 3cqw;
-  align-items: center;
-}
-.single .epoch-body {
-  grid-template-columns: 25cqw 1fr;
-}
-.chronicle h3 {
-  font-size: 3.85cqw;
-  margin-bottom: 0.6cqw;
-}
-.chronicle p {
-  font-size: 3.17cqw;
-  line-height: 1.52;
-}
-.chronicle a {
-  color: #b6eaff;
-  font-size: 2.9cqw;
-  white-space: nowrap;
-  text-underline-offset: 0.55cqw;
-}
-.timeline .collect {
-  scroll-margin-block: 29cqw 3cqw;
+  grid-template-rows: 19cqw auto auto;
+  position: relative;
+  isolation: isolate;
   min-width: 0;
+  background: #132e51;
+  color: #fff5d8;
+  overflow: hidden;
+  border-radius: 2.1cqw;
+  box-shadow:
+    0 0 0 0.36cqw #0e2444,
+    0 0.6cqw #0c2141;
+  scroll-margin-block: 17cqw 3cqw;
 }
-.collect .label:has(.length-3) {
-  gap: 0.55cqw;
+.specimen {
+  height: 100%;
+  width: 100%;
+  object-fit: contain;
+  background: #20252d;
 }
-.collect b.length-3 {
-  font-size: 3.05cqw;
+.collect .earned {
+  position: absolute;
+  display: flex;
+  left: 1cqw;
+  top: 1cqw;
+  gap: 0.2cqw;
+  filter: drop-shadow(0 0.34cqw 0.28cqw #141208);
 }
-.collect b.length-3 + small {
-  font-size: 2.06cqw;
-  letter-spacing: -0.05em;
+.collect .earned img {
+  height: 3.7cqw;
 }
-.collect b:not(.length-1) {
-  flex-shrink: 0;
+.collect .label {
+  display: flex;
+  align-items: baseline;
+  justify-content: center;
+  gap: 1.1cqw;
+  padding: 0.7cqw 0.35cqw 0;
 }
-.collect small {
-  white-space: nowrap;
+.collect .purpose {
+  font: 600 3cqw/1.35 var(--body);
+  color: #d5e9ff;
+  padding: 0.25cqw 0 1cqw;
+}
+.collect.mastered .purpose {
+  background: #793410;
+  color: white;
+}
+.brief-history {
+  background: #122e50;
+  border-radius: 2cqw;
+  padding: 2.6cqw 3cqw;
+}
+.brief-history summary {
+  cursor: pointer;
+  color: #ffdf91;
+}
+.brief-history p {
+  margin-top: 2cqw;
+}
+.brief-history a,
+.guidebook a {
+  color: #b8e6ff;
+  text-underline-offset: 0.5cqw;
 }
 .relic-date {
   color: #d5eaff;
@@ -828,14 +750,13 @@ figcaption a {
   color: #ffdf87;
 }
 .compare button {
+  color: #f8faff;
+  background: #112d50;
+  border-radius: 1.5cqw;
+  min-height: 9cqw;
   display: flex;
   align-items: center;
   padding: 1.2cqw 2cqw;
   gap: 1cqw;
   font-size: 3.1cqw;
-}
-.compare img {
-  width: 6.5cqw;
-  height: 6.5cqw;
-  object-fit: contain;
 }

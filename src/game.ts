@@ -1,4 +1,4 @@
-import { chapters } from './history.ts'
+import { coreKinds, classmates } from './learning.ts'
 import type { Highlight } from './summary.ts'
 import { boons, catalog, salePrice } from './catalog.ts'
 import { kinds, type Kind, type Foe, type Piece, type Star, type Boon } from './model.ts'
@@ -142,8 +142,8 @@ function pick<T>(g: Game, pool: readonly T[]): T {
   return pool[Math.floor(random(g) * pool.length)]
 }
 
-function stock(g: Game, opening = false) {
-  const available = kinds.filter((k) => !g.pieces.some((u) => u.kind === k && u.star === 3))
+function stock(g: Game) {
+  const available = coreKinds.filter((k) => !g.pieces.some((u) => u.kind === k && u.star === 3))
   const owned = available.filter((k) => g.pieces.some((u) => u.kind === k))
   const near = owned.filter((k) => g.pieces.filter((u) => u.kind === k && u.star === 1).length === 2)
   const shop: Kind[] = []
@@ -156,14 +156,6 @@ function stock(g: Game, opening = false) {
           : available
     const fresh = pool.filter((k) => !shop.includes(k))
     shop.push(pick(g, fresh.length ? fresh : available))
-  }
-  // Reserve one opening offer for the era. Paid refreshes still draw from the full roster.
-  if (opening && g.round >= 5) {
-    const era = chapters
-      .filter((c) => c.round === g.round)
-      .flatMap((c) => c.pieces)
-      .filter((k) => available.includes(k))
-    if (era.length && !shop.some((k) => era.includes(k))) shop[2] = pick(g, era)
   }
   g.shop = offers(...shop)
 }
@@ -256,16 +248,16 @@ function advance(g: Game) {
   delete g.question
   delete g.lastWin
   delete g.highlights
-  stock(g, true)
+  stock(g)
   if (g.round === 2) g.shop = offers('ding', 'jue', 'gui')
   if (g.round === 3) g.shop = offers('ge', 'yan', pick(g, ['ding', 'gui'] as const))
-  if (g.round === 4) g.shop = offers('yi', 'pan', pick(g, ['li', 'jian'] as const))
+  if (g.round === 4) g.shop = offers('yi', 'pan', pick(g, ['li', 'jing'] as const))
 }
 const soundChoices: Kind[] = ['ding', 'gui', 'yi', 'pan', 'yan', 'zhong', 'ge']
 export function continueRun(g: Game) {
   if (g.phase === 'result' && [1, 3, 5, 7, 9].includes(g.round)) {
     const mode = g.round === 1 || g.round === 7 ? 'use' : g.round === 5 ? 'hear' : 'photo'
-    const seen = kinds.filter((k) => g.seen[k])
+    const seen = coreKinds.filter((k) => g.seen[k])
     const field = onField(g).map((p) => p.kind)
     const recalled = seen.filter((k) => field.includes(k))
     const firstWash = g.round === 1 && g.victories === 0 && field.includes('yi') && field.includes('pan')
@@ -275,10 +267,12 @@ export function continueRun(g: Game) {
     else if (g.round === 1 && recalled.length) pool = recalled
     const target = pick<Kind>(g, pool.length ? pool : ['ding'])
     const water = (k: Kind) => k === 'yi' || k === 'pan'
-    const others = (mode === 'hear' ? soundChoices : kinds).filter(
+    const others = (mode === 'hear' ? soundChoices : coreKinds).filter(
       (k) => k !== target && !(mode === 'hear' && water(target) && water(k)),
     )
-    const distractor = pick(g, others)
+    // Invite a direct comparison with one object from the same daily activity.
+    const similar = classmates(target)
+    const distractor = pick(g, mode !== 'hear' && similar.length ? similar : others)
     const options = [
       distractor,
       pick(
@@ -380,7 +374,25 @@ export function decode(raw: string | null): Game | null {
       )
         return null
     }
-    return g
+    // Let existing teams finish their run. Retire old offers and questions without
+    // losing stars, sold slots, or the reward state of an already answered quiz.
+    const game: Game = g
+    for (const offer of game.shop) {
+      if (offer.sold || coreKinds.includes(offer.kind)) continue
+      const options = coreKinds.filter(
+        (k) =>
+          !game.shop.some((o) => o.kind === k) && !game.pieces.some((p) => p.kind === k && p.star === 3),
+      )
+      offer.kind = pick(game, options)
+    }
+    if (game.phase === 'quiz' && game.question?.options.some((k) => !coreKinds.includes(k))) {
+      if (game.question.picked) continueRun(game)
+      else {
+        game.phase = 'result'
+        continueRun(game)
+      }
+    }
+    return game
   } catch {
     return null
   }

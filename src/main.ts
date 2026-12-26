@@ -139,16 +139,11 @@ function recruit(i: number) {
 type Page = 'menu' | 'reset' | 'book' | 'traits' | 'detail' | 'rival' | 'prize'
 let page: Page | undefined
 let parent: Page | undefined
-let chapterIndex = -1
 let bookScroll = 0
-function openBook(index = -1, scroll = 0) {
-  chapterIndex = index
-  open('book', panels.book(g, !!practice, index))
+function openBook(scroll = 0) {
+  open('book', panels.book(g, !!practice))
   dialog.scrollTop = scroll
 }
-dialog.addEventListener('change', (e) => {
-  if (e.target instanceof HTMLSelectElement && e.target.id === 'era') openBook(Number(e.target.value))
-})
 let resume = false
 let inspected: Kind = 'ding',
   stars: Star = 1
@@ -173,7 +168,7 @@ function menu() {
 function detail(k: Kind, star: Star, back?: Page) {
   inspected = k
   stars = star
-  open('detail', panels.detail(k, star, !!back, !practice && back === 'book' && star === 3), back)
+  open('detail', panels.detail(k, star, !!back, back === 'book'), back)
   sound.demo(effects[k])
 }
 function close() {
@@ -189,7 +184,7 @@ function close() {
 }
 function back() {
   if (page === 'reset') menu()
-  else if (parent === 'book') openBook(chapterIndex, bookScroll)
+  else if (parent === 'book') openBook(bookScroll)
   else if (parent === 'traits') open('traits', panels.synergies(g))
   else close()
 }
@@ -458,7 +453,6 @@ document.addEventListener('click', (event) => {
   )
     sound.action('tap')
   if (d.action) runAction(d.action)
-  else if (d.era !== undefined) openBook(Number(d.era))
   else if (d.compare) {
     inspected = d.compare as Kind
     stars = g.seen[inspected] ?? 1

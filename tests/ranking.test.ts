@@ -4,7 +4,7 @@ import { simulate } from '../src/battle.ts'
 import { battleRanks } from '../src/ranking.ts'
 import { buy, decode, newGame, opponents, reroll } from '../src/game.ts'
 import { practiceGame, squads } from '../src/practice.ts'
-import { kinds } from '../src/model.ts'
+import { coreKinds as kinds } from '../src/learning.ts'
 
 test('只计已经发生的有效数值，分身归入本体，同名两件分列，阵亡不清零', () => {
   const r = simulate({
@@ -73,12 +73,7 @@ test('第三套阵容的六件器灵都能释放技能，累计伤害、治疗�
 })
 
 test('试招覆盖全图鉴，新增器灵可刷出、三合一并读档', () => {
-  assert.deepEqual(
-    Object.values(squads)
-      .flatMap((s) => [...s.kinds])
-      .sort(),
-    [...kinds].sort(),
-  )
+  assert.deepEqual([...new Set(Object.values(squads).flatMap((s) => s.kinds))].sort(), [...kinds].sort())
   const shop = newGame(101)
   const offered = new Set()
   for (let i = 0; i < 300; i++) {
@@ -86,6 +81,7 @@ test('试招覆盖全图鉴，新增器灵可刷出、三合一并读档', () =>
     reroll(shop)
     shop.shop.forEach((o) => offered.add(o.kind))
   }
+  assert.equal(offered.size, kinds.length)
   for (const kind of kinds) {
     assert(offered.has(kind))
     const g = newGame(98)

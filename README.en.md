@@ -2,17 +2,19 @@
 
 [Play in your browser](https://bronze-autochess.xiaosang.cc/) · [简体中文](README.md) · [GitHub](https://github.com/holynova/bronze-autochess)
 
-Learn to recognize 42 Chinese bronze objects in a ten-round, single-player auto battler. The game uses a portrait layout and a Chinese interface. Each collection entry pairs a character with its name, pinyin, purpose and a photograph of a museum object. This release is v0.5.0.
+Learn to recognize 15 types of Chinese bronze objects in a ten-round, single-player auto battler. The game uses a portrait layout and a Chinese interface. Each collection entry pairs a character with its name, pinyin, purpose and a photograph of a museum object. The local version is v0.5.1.
 
 <a href="https://bronze-autochess.xiaosang.cc/"><img src="public/screenshot.png" width="245" alt="Practice lineup screenshot"></a>
-<img src="assets/battle.png" width="245" alt="Live damage rankings during battle">
+<img src="assets/guidebook.png" width="245" alt="Museum objects grouped by use">
 <img src="assets/qr.png" width="146" alt="Scan the QR code to play on mobile">
 
-## Try a formation
+## Explore the collection
 
-[Start with the sword formation](https://bronze-autochess.xiaosang.cc/?demo=3). The square wine vessel shields allies, the jar stuns opponents and the sword chases weakened targets. A flared beaker strikes multiple enemies while a water vessel and a raised food dish support the team. Use **换阵容** to cycle through seven squads. **回到游戏** takes you back to your saved run.
+Open **图鉴** to explore cooking, feasting, washing, wine vessels and weapons. Tap a museum photograph to inspect details and compare objects in the same group. For example, look at the two levels of the **甗** steamer and compare them with the single bowl of the **鼎** cauldron. Expand the timeline at the bottom for historical context.
 
-The collection spans twelve chapters from prehistoric metallurgy to modern bronzes. Compare photographs of related objects across periods. Chapters group representative examples and do not date the origin of each form. From round five, the opening shop offers a different period in each round.
+The shop, quizzes and practice squads use the same 15 types. Previous saves retain their full collection and any previously recruited units can finish the current run.
+
+Append `?demo=2` to the local preview URL to try the banquet squad. Add `&history` to open the collection directly. Use **换阵容** to cycle through three squads. **回到游戏** takes you back to your saved run.
 
 Tap a character to inspect it. Drag to move or swap it. Three copies of the same kind and star level merge automatically, up to three stars. The five bench slots hold reserves that sit out the fight.
 

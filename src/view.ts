@@ -4,7 +4,7 @@ import type { Kind, Foe, Piece, Fighter } from './model.ts'
 import { squads, type Squad } from './practice.ts'
 import { metrics } from './ranking.ts'
 import { stats } from './battle.ts'
-import { chapterOf } from './history.ts'
+import { coreKinds } from './learning.ts'
 
 export function el<T extends HTMLElement = HTMLElement>(id: string) {
   return document.getElementById(id) as T
@@ -211,22 +211,11 @@ export function bench(g: Game, selected = '') {
   }
   el('bench').innerHTML = html
 }
-// Short dates for the limited space beside a shop card's purpose.
-const shopDates: Partial<Record<Kind, string>> = {
-  pushou: '6世纪',
-  bixie: '5世纪',
-  chan: '北魏',
-  jing: '唐',
-  niu: '唐',
-  xue: '辽',
-  yin: '宋',
-  xiang: '11世纪',
-  ji: '明？',
-  ti: '清',
-}
 export function shop(g: Game) {
   const cards = g.shop
     .map(({ kind: k, sold }, i) => {
+      if (sold && !coreKinds.includes(k))
+        return '<button class="card bought" disabled><span class="taken">已招募</span></button>'
       if (sold)
         return `<button class="card bought" data-effect="${k}" aria-label="${catalog[k].name}已招募，听音效">
       ${portrait(k)}${jobBadge(k)}<span class="taken">已招募</span>
@@ -234,14 +223,11 @@ export function shop(g: Game) {
     </button>`
       const item = catalog[k]
       const merge = willMerge(g, k)
-      const chapter = chapterOf(k)
-      const featured = chapter.round === g.round
-      const era = shopDates[k] ?? chapter.era
       return `<button class="card ${merge ? 'merge' : ''} ${item.cost > g.gold ? 'poor' : ''}" data-shop="${i}" aria-label="购买${item.name}，${classes[item.job]}，${item.cost}金币">
       ${portrait(k)}
       <span class="price">${img('coin')}${item.cost}</span>
       ${merge ? '<span class="up">升星</span>' : jobBadge(k)}
-      <span class="legend"><span class="name">${pronunciation(k)}</span><span class="use${featured ? ' featured' : ''}">${featured ? era + '·' : ''}${item.use}</span></span>
+      <span class="legend"><span class="name">${pronunciation(k)}</span><span class="use">${item.use}</span></span>
     </button>`
     })
     .join('')

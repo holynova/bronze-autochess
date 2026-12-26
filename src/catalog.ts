@@ -1,3 +1,4 @@
+import { coreKinds } from './learning.ts'
 import type { Boon, Foe, Kind, Piece, Star } from './model.ts'
 
 export const classes = {
@@ -44,7 +45,7 @@ export const catalog = {
     cost: 2,
     skill: '五谷丰登',
     info: '把饭分给伙伴，提升全队攻速。和鼎一起上阵，还能多恢复一次生命。',
-    fact: '簋用来盛煮熟的黍、稷等饭食。许多簋有一对耳，下面的圈足像个小底座。',
+    fact: '簋用来盛煮熟的饭。两侧的把手叫耳。这件簋底下还有一座方台，叫作方座。',
   },
   yi: {
     name: '匜',
@@ -56,7 +57,7 @@ export const catalog = {
     cost: 2,
     skill: '清水洗洗',
     info: '向灼烧中的伙伴浇水灭火，再为受伤的伙伴回血。盘能接住水，给全队加盾。',
-    fact: '前面伸出去的槽叫流，后面弯曲的把手叫鋬（pàn）。握住鋬，把清水从流中倾出，给人洗手。',
+    fact: '匜是用来倒水的。握住后面的把手，水就从前面的槽流出来。这个槽叫流，弯曲的把手叫鋬（pàn）。',
   },
   pan: {
     name: '盘',
@@ -68,7 +69,7 @@ export const catalog = {
     cost: 2,
     skill: '滴水不漏',
     info: '用盘里的水为最危险的伙伴撑起护盾。与匜一起上阵，还能护住全队。',
-    fact: '盘的口很宽，器腹通常较浅。行沃盥（wò guàn）之礼时，一个人持匜浇水，另一个人用盘接住洗手流下的水。',
+    fact: '盘的口很宽，器腹很浅。古人洗手时，一人用匜浇水，另一人端盘接水。',
   },
   li: {
     name: '鬲',
@@ -92,7 +93,7 @@ export const catalog = {
     cost: 3,
     skill: '蒸汽爆发',
     info: '下层烧水，蒸汽穿过上层，喷向目标和附近敌人，造成伤害和短暂眩晕。',
-    fact: '甗分上下两层，上层甑（zèng）放食物，下层鬲盛水。中间的箅有小孔，让水蒸气穿过去把食物蒸熟。',
+    fact: '甗像今天的蒸锅。下层烧水，上层放食物。中间的隔板有小孔，蒸汽穿过小孔把食物蒸熟。',
   },
   fu: {
     name: '簠',
@@ -121,18 +122,18 @@ export const catalog = {
   jue: {
     name: '爵',
     pinyin: 'jué',
-    use: '古代酒器',
+    use: '礼仪用酒',
     family: '酒器',
     job: 'assassin',
     role: '突袭刺客',
     cost: 1,
     skill: '流光突袭',
     info: '借长流引导冲刺，突袭敌方后排。生命较少，适合放在守卫后面。',
-    fact: '爵是古代酒器。前方伸出长流，后方有尖尾，下面是三条细长的足。许多爵的口沿还立着两根柱。',
+    fact: '爵是古代酒器。前方伸出的长嘴叫流，后方有尖尾，下面是三条细长的足。许多爵的口沿还立着两根柱。',
   },
   zun: {
-    name: '鸮尊',
-    pinyin: 'xiāo zūn',
+    name: '尊',
+    pinyin: 'zūn',
     use: '盛放酒液',
     family: '酒器',
     job: 'mage',
@@ -140,7 +141,7 @@ export const catalog = {
     cost: 3,
     skill: '尊中乾坤',
     info: '器腹蓄满后发射紫焰光球，打击目标和附近的敌人。',
-    fact: '鸮就是猫头鹰。鸮尊肚子中空，能盛酒。真实的妇好鸮尊靠两足和尾巴稳稳站立，头后还有盖。',
+    fact: '尊用来盛酒。这件尊铸成猫头鹰的模样，叫鸮（xiāo）尊。两足和尾巴撑住身体，背上的盖子可以打开。',
   },
   zhong: {
     name: '编钟',
@@ -419,9 +420,9 @@ export const catalog = {
     fact: '这只小蟾蜍的身体贴近地面，背部有凹凸的疙瘩。表面鎏金，让青铜也能发出金色的光。',
   },
   jing: {
-    name: '葡萄镜',
-    pinyin: 'pú táo jìng',
-    use: '照面整容',
+    name: '铜镜',
+    pinyin: 'tóng jìng',
+    use: '照面梳妆',
     family: '用器',
     job: 'mage',
     role: '反射法师',
@@ -543,7 +544,7 @@ export const boons = {
   music: ['金石之声', '全队普攻速度提高 20%', 'blades'],
 } as const satisfies Record<Boon, readonly [string, string, string]>
 
-export const pairs = [
+const allPairs = [
   {
     a: 'ding',
     b: 'gui',
@@ -584,9 +585,11 @@ export const pairs = [
     b: 'jue',
     sound: 'wine',
     name: '酒器满堂',
-    desc: '尊与爵同为酒器。鸮尊和爵的技能伤害提高 30%。',
+    desc: '尊与爵同为酒器。尊和爵的技能伤害提高 30%。',
   },
 ] as const
+
+export const pairs = allPairs.filter(({ a, b }) => coreKinds.includes(a) && coreKinds.includes(b))
 
 export function traits(team: Piece[]) {
   const unique = new Set(team.filter((p) => p.slot < 15).map((p) => p.kind))

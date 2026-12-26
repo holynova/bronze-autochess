@@ -1154,11 +1154,6 @@ svg {
   white-space: nowrap;
 }
 
-.card .featured {
-  font-size: 2.36cqw;
-  color: #ffec98;
-  white-space: nowrap;
-}
 .ally .badges b:not(.length-1) {
   font-size: 2.88cqw;
   padding-inline: 0.5cqw;

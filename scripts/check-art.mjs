@@ -3,13 +3,13 @@ import { mkdir, writeFile } from 'node:fs/promises'
 import { chromium, webkit } from 'playwright'
 import { preview } from 'vite'
 import { catalog } from '../src/catalog.ts'
-import { kinds } from '../src/model.ts'
+import { coreKinds as kinds } from '../src/learning.ts'
 import { squads } from '../src/practice.ts'
 import sharp from 'sharp'
 
 const small = process.argv.includes('--webkit')
 const reduce = process.argv.includes('--reduce')
-const out = '.audit/art-v5/' + (small ? 'webkit' : 'chrome') + (reduce ? '-reduce' : '')
+const out = '.audit/art-v51/' + (small ? 'webkit' : 'chrome') + (reduce ? '-reduce' : '')
 await mkdir(out, { recursive: true })
 const errors = []
 const sprites = {}
@@ -97,9 +97,10 @@ try {
     await shot('book-' + key)
     for (const kind of kinds) {
       assert.equal(
-        await p.locator('[data-relic="' + kind + '"] .role-badge img').getAttribute('src'),
-        '/art/role-' + catalog[kind].job + '.webp',
+        await p.locator('[data-relic="' + kind + '"] .specimen').getAttribute('src'),
+        '/museum/' + kind + '.webp',
       )
+      assert.equal(await p.locator('[data-relic="' + kind + '"] .purpose').textContent(), catalog[kind].use)
     }
     await act('close')
     await act('fight')

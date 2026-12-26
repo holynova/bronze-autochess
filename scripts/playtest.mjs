@@ -3,7 +3,7 @@ import { existsSync } from 'node:fs'
 import { mkdir, writeFile } from 'node:fs/promises'
 import { chromium, webkit } from 'playwright'
 import { preview } from 'vite'
-import { kinds } from '../src/model.ts'
+import { coreKinds as kinds } from '../src/learning.ts'
 import { clips } from '../src/soundbank.ts'
 import { effects } from '../src/cues.ts'
 import { purchase, benchMove } from './strategy.mjs'
@@ -144,23 +144,17 @@ try {
   await act('book')
   await page.waitForTimeout(250)
   await shot('book')
-  await tap('[data-era="0"]')
-  assert.equal(await page.locator('[data-relic=jia]').count(), 1)
-  await tap('[data-era="1"]')
-  assert.equal(await page.locator('#era').inputValue(), '1')
-  await page.locator('#era').selectOption('7')
-  await tap('[data-relic=jing]')
-  await act('photo')
-  await tap('[data-compare=long]')
-  assert.match(await page.locator('figcaption').innerText(), /1338/)
+  assert.equal(await page.locator('.lesson').count(), 5)
+  assert.equal(await page.locator('[data-relic=kou], [data-relic=xue], [data-relic=fu]').count(), 0)
+  await tap('[data-relic=yi]')
+  await tap('[data-compare=pan]')
+  assert.match(await page.locator('figcaption').innerText(), /青铜盘/)
   await act('back')
-  assert.equal(await page.locator('#era').inputValue(), '7')
-  await page.locator('#era').selectOption('-1')
-  assert.equal(await page.locator('.epoch').count(), 12)
+  assert.equal(await page.locator('.lesson').count(), 5)
   assert.equal(await page.locator('[data-relic]').count(), kinds.length)
   for (const k of kinds) {
     await tap('[data-relic="' + k + '"]')
-    await act('photo')
+    assert.equal(await page.locator('[data-action=photo][aria-pressed=true]').count(), 1)
     const photo = page.locator('figure img')
     await photo.evaluate((i) => i.decode())
     assert(await photo.evaluate((i) => i.naturalWidth > 100))
@@ -233,7 +227,7 @@ try {
     await move('p4', 15)
   }
   await listen()
-  for (const cue of Object.values(effects)) assert(heard.has(cue[0][0]), cue[0][0])
+  for (const k of kinds) assert(heard.has(effects[k][0][0]), k)
   await act('mute')
   await page.reload({ waitUntil: 'networkidle' })
   assert.equal(await page.locator('[aria-label="开启声音"]').count(), 1)
@@ -442,10 +436,11 @@ try {
     await page.waitForTimeout(850)
     assert((await listen()).slice(-4).some((s) => s.key === 'forge'))
     await shot('triple')
-    await page.reload({ waitUntil: 'networkidle' })
+    await page.reload({ waitUntil: 'domcontentloaded' })
+    await page.locator('[data-action=book]').waitFor()
     await act('book')
     const mastered = page.locator('.mastered[data-relic=ding]')
-    assert.equal(await mastered.locator('.badges img').count(), 3)
+    assert.equal(await mastered.locator('.earned img').count(), 3)
     await mastered.tap()
     assert.match(await page.locator('#dialog-title').textContent(), /三星收藏/)
     await page.waitForTimeout(280)
