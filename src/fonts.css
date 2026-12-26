@@ -10,4 +10,8 @@
 @font-face{font-family:han8;font-weight:900;src:url(/fonts/han8.woff2);font-display:swap}
 @font-face{font-family:han9;font-weight:900;src:url(/fonts/han9.woff2);font-display:swap}
 @font-face{font-family:han10;font-weight:900;src:url(/fonts/han10.woff2);font-display:swap}
-:root{--game:digits,han,han1,han2,han3,han4,han5,han6,han7,han8,han9,han10,"PingFang SC","Microsoft YaHei",sans-serif}
+@font-face{font-family:han11;font-weight:900;src:url(/fonts/han11.woff2);font-display:swap}
+@font-face{font-family:han12;font-weight:900;src:url(/fonts/han12.woff2);font-display:swap}
+@font-face{font-family:han13;font-weight:900;src:url(/fonts/han13.woff2);font-display:swap}
+@font-face{font-family:han14;font-weight:900;src:url(/fonts/han14.woff2);font-display:swap}
+:root{--game:digits,han,han1,han2,han3,han4,han5,han6,han7,han8,han9,han10,han11,han12,han13,han14,"PingFang SC","Microsoft YaHei",sans-serif}

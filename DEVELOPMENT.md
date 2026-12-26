@@ -21,7 +21,7 @@ pnpm preview --host 0.0.0.0 --port 5177 --strictPort
 | `pnpm build`       | TypeScript 类型检查和生产打包                                          |
 | `pnpm qa`          | Google Chrome 的 390 × 844 触控模拟，含真实触摸事件拖动和长按          |
 | `pnpm qa --webkit` | Playwright WebKit 的 375 × 667 触控模拟                                |
-| `pnpm qa-art` | 三套试招阵容、实时排行切换与暂停、动画和存档隔离。可加 `--webkit` 或 `--reduce` |
+| `pnpm qa-art` | 七套试招阵容、实时排行切换与暂停、动画和存档隔离。可加 `--webkit` 或 `--reduce` |
 | `pnpm qa-sfx`      | 录下第四回合原速、第十回合两倍速的浏览器游戏音轨，检查峰值和均方根     |
 | `pnpm balance`     | 对七种第六人、三种强化、两种刷新策略分别运行 30 个种子，输出每回合胜场 |
 
@@ -43,7 +43,8 @@ pnpm preview --host 0.0.0.0 --port 5177 --strictPort
 ## 图像与文字
 
 - `pnpm pack-art` 从 `art/roles` 和 `art/game` 的原创卡通素材切出角色、图标和场景。`art/round-03` 保留 E 版概念稿。
-- `public/museum` 有 19 张文物照片。`src/museum.ts` 保存来源、许可和 55 个部位标记。[署名清单](public/credits.txt)随生产包一起交付。署名和许可链接也可从图鉴打开。
+- `public/museum` 有 43 张文物照片。`src/museum.ts` 保存来源、许可和 103 个部位标记。[署名清单](public/credits.txt)随生产包一起交付。署名和许可链接也可从图鉴打开。
+- `src/history.ts` 定义十二章、图鉴对比关系与分期推荐。用 [通史图鉴](http://localhost:5177/?demo=4&history) 或 [试招第五队](http://localhost:5177/?demo=5) 复测。本次新增图像来自克利夫兰艺术博物馆 CC0 馆藏。史料可从各章节与实物页进入。
 - `src/catalog.ts` 保存器名、拼音、类别、基础用途和技能。知识点参考[故宫博物院的簋](https://www.dpm.org.cn/lemmas/239448.html)、[故宫博物院的盘](https://www.dpm.org.cn/collection/bronze/228114.html)、[晋国博物馆的甗](https://www.jinguomuseum.com/newsinfo/7043763.html)、[中国国家博物馆的鸮尊](https://www.chnmuseum.cn/zp/zpml/kgfjp/202107/t20210728_250872.shtml)和[大都会艺术博物馆的方鼎](https://www.metmuseum.org/art/collection/search/61326)。
 - 存档键是 `bronze-arena.run.v1`。静音、器名、倍速和音量分别使用 `bronze-arena.mute`、`bronze-arena.names`、`bronze-arena.speed` 和 `bronze-arena.volume`。
 
@@ -59,6 +60,7 @@ pnpm build
 ## 本地交付与临时文件
 
 - 保留 `art`、`src`、`public`、`scripts` 和 `tests`。`release` 里有静态 ZIP、试听和局域网二维码。网络地址改变后，按新地址重做二维码。
-- `dist` 可由 `pnpm build` 重建。`.audit/art-v4` 可由 `pnpm qa-art`、`pnpm qa-art --webkit` 和 `pnpm qa-art --reduce` 重建。`.audit/qa` 可由常规、WebKit 与静音三条 `pnpm qa` 命令重建。`.audit/sound` 的实战录音可由 `pnpm qa-sfx` 重建，试听导出可由 `pnpm demo-sfx` 重建。
+- `dist` 可由 `pnpm build` 重建。`.audit/art-v5` 可由 `pnpm qa-art`、`pnpm qa-art --webkit` 和 `pnpm qa-art --reduce` 重建。`.audit/qa` 可由常规、WebKit 与静音三条 `pnpm qa` 命令重建。`.audit/sound` 的实战录音可由 `pnpm qa-sfx` 重建，试听导出可由 `pnpm demo-sfx` 重建。
+- `.audit/history` 是 v0.5.0 选图和试测缓存。原始图像可根据 `public/credits.txt` 对应的馆藏编号从克利夫兰艺术博物馆开放接口下载。构建只需已提交的 WebP。用 `pnpm test` 和 `pnpm balance 6` 重新检查战斗与招募。用 `pnpm build` 后在 `dist` 内执行 `zip -qr ../release/bronze-autochess-v0.5.0.zip .` 可重建本地静态包。
 - `.audit/voice`、`.audit/tts`、`.audit/qa-voices` 为退役的报音实验与旧截图。`.audit/museum` 是选图时的本地缓存。它们不参与构建。旧实验及早期截图库保留到分组确认清理。
 - `.audit/decisions.tsv` 记录本轮选择和验证材料。`.audit/preview-verified.txt` 记录试玩入口的文件核对结果。

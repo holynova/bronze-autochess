@@ -3,6 +3,30 @@ import type { Kind, Piece } from './model.ts'
 import { el, img, pronunciation, starRow } from './view.ts'
 
 const decoration: Record<Kind, string> = {
+  jia: 'fire',
+  yue: 'blades',
+  shao: 'rice',
+  mao: 'blades',
+  bo: 'guard',
+  gou: 'guard',
+  nu: 'blades',
+  ma: 'blades',
+  xiong: 'guard',
+  lu: 'steam',
+  lian: 'heart',
+  yang: 'plus',
+  pushou: 'guard',
+  bixie: 'fx-slash',
+  chan: 'heart',
+  jing: 'fx-arcane',
+  niu: 'fire',
+  xue: 'plus',
+  yin: 'fire',
+  xiang: 'guard',
+  long: 'fx-arcane',
+  ji: 'plus',
+  ti: 'water',
+  kou: 'fx-slash',
   ding: 'meat',
   gui: 'rice',
   yi: 'water',
@@ -26,13 +50,13 @@ const reduce = () => window.matchMedia('(prefers-reduced-motion: reduce)').match
 let vanish = 0
 
 export function example(k: Kind) {
-  const cooking = ['ding', 'li', 'yan'].includes(k)
-  const liquid = ['yi', 'he', 'pan', 'jian'].includes(k)
+  const cooking = ['ding', 'li', 'yan', 'jia', 'lu'].includes(k)
+  const liquid = ['yi', 'he', 'pan', 'jian', 'ti'].includes(k)
   return `<span class="example ${k}">${img(k, 'subject')}
     ${cooking ? img('fire', 'hearth') + img('steam', 'vapor') : ''}
     ${liquid ? '<span class="ripple"></span>' : ''}
     ${img(decoration[k], 'ingredient')}
-    ${k === 'yi' || k === 'he' ? img('water', 'pour') : ''}</span>`
+    ${k === 'yi' || k === 'he' || k === 'ti' ? img('water', 'pour') : ''}</span>`
 }
 export function duet(a: Kind, b: Kind) {
   const key = a === 'yi' ? 'washing' : a === 'ding' && b === 'gui' ? 'meal' : 'companions'

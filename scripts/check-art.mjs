@@ -9,7 +9,7 @@ import sharp from 'sharp'
 
 const small = process.argv.includes('--webkit')
 const reduce = process.argv.includes('--reduce')
-const out = '.audit/art-v4/' + (small ? 'webkit' : 'chrome') + (reduce ? '-reduce' : '')
+const out = '.audit/art-v5/' + (small ? 'webkit' : 'chrome') + (reduce ? '-reduce' : '')
 await mkdir(out, { recursive: true })
 const errors = []
 const sprites = {}
@@ -107,7 +107,7 @@ try {
     await p.waitForTimeout(375)
     assert.equal(await p.locator('.actor').count(), 6)
     assert.equal(await p.locator('.playing .unit .badges img:visible').count(), 0)
-    const pick = key === '1' ? 'jue' : key === '2' ? 'zhong' : 'sword'
+    const pick = key === '1' ? 'jue' : key === '2' ? 'zhong' : squad.kinds[2]
     await tap('[data-actor="' + pick + '"]')
     await p.locator('.paused').waitFor()
     assert.match(await p.locator('.subtitle').innerText(), new RegExp(catalog[pick].role))
@@ -162,7 +162,7 @@ try {
         assert.equal(counts1[key + '.webp'], undefined)
     counts[key] = counts1
     console.log('Squad', key, counts1)
-    if (key !== '3') {
+    if (key !== Object.keys(squads).at(-1)) {
       await act('switch-practice')
       await p.waitForURL('**/?demo=' + (Number(key) + 1))
     }

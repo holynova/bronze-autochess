@@ -10,7 +10,7 @@ import { museum, parts } from '../src/museum.ts'
 import { clips } from '../src/soundbank.ts'
 import { actions, duos, effects, strikes, projectile, type Cue } from '../src/cues.ts'
 
-test('十八件器灵和六组搭配都有各自的拟音，播放器不含人声', () => {
+test('全图鉴器灵和六组搭配都有各自的拟音，播放器不含人声', () => {
   for (const k of kinds) {
     assert(existsSync('public/art/' + k + '.webp'), k)
     assert(effects[k].length > 0)

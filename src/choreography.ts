@@ -25,7 +25,7 @@ export function choreography(report: Report) {
     if (event.effect !== 'hit' && event.effect !== 'bolt' && event.effect !== 'reflect') continue
     const powered = spells.has(event.from + '-' + event.at)
     const kind = roster.get(event.from)!.kind
-    const leap = (kind === 'jue' || kind === 'sword') && powered
+    const leap = (kind === 'jue' || kind === 'sword' || kind === 'bixie') && powered
     const flight = event.effect !== 'hit'
     const lead = leap ? 240 : flight ? (powered ? 260 : 210) : kind === 'ge' ? 160 : 130
     const landing = leap ? byTime.get(event.at)?.find((u) => u.id === event.from) : undefined

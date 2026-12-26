@@ -8,6 +8,30 @@ import type { AudioDirector } from './audio.ts'
 import type { BattleEvent, Fighter, Kind, Report } from './model.ts'
 
 const powers: Record<Kind, string> = {
+  jia: '热酒点燃目标',
+  yue: '先破盾再劈砍',
+  shao: '分汤治疗两人',
+  mao: '连续刺向两人',
+  bo: '震晕一片并自护',
+  gou: '单体加盾加速',
+  nu: '直射最远敌人',
+  ma: '踏击并自加速',
+  xiong: '护住身边一人和自己',
+  lu: '香雾群伤并点燃',
+  lian: '单体治疗加盾',
+  yang: '两名强攻手充能加速',
+  pushou: '撑盾并震晕敌人',
+  bixie: '扑晕最强攻手',
+  chan: '先救急再群疗',
+  jing: '发射镜光并反弹',
+  niu: '顶撞并加盾',
+  xue: '前排三人攻速提升',
+  yin: '重击削减充能',
+  xiang: '为三人加盾',
+  long: '双龙追击残血与远敌',
+  ji: '全队充能',
+  ti: '注水治疗三人',
+  kou: '扣住并眩晕',
   ding: '煮肉为伤员回血',
   gui: '分饭让全队加速',
   yi: '浇水灭火并治疗',
@@ -291,7 +315,7 @@ export class Playback {
       y = to.y - from.y
     const d = Math.hypot(x, y) || 1
     const toward = (n: number) => `${(x * n) / d}cqw ${(y * n) / d}cqw`
-    const blade = k === 'ge' || k === 'jue' || k === 'sword'
+    const blade = ['ge', 'jue', 'sword', 'mao', 'bixie', 'kou', 'yue'].includes(k)
     const reach = blade ? 6.3 : e.effect === 'hit' ? 4.9 : 1.7
     const swing = k === 'ge' ? 41 : k === 'jue' || k === 'sword' ? -20 : e.effect === 'hit' ? 7 : 4
     const rest = { translate: '0 0', rotate: '0deg', scale: '1 1' }
@@ -467,7 +491,20 @@ export class Playback {
       end = dash?.to ?? u
     v.current.x = start.x + (end.x - start.x) * r
     v.current.y = start.y + (end.y - start.y) * r
-    const heavy = ['ding', 'pan', 'jian', 'you', 'hu', 'red-ding', 'boss'].includes(u.kind)
+    const heavy = [
+      'ding',
+      'pan',
+      'jian',
+      'you',
+      'hu',
+      'bo',
+      'pushou',
+      'xiang',
+      'xiong',
+      'niu',
+      'red-ding',
+      'boss',
+    ].includes(u.kind)
     v.lift = dash ? 19.2 * r * (1 - r) : (heavy ? 1.12 : 2.45) * Math.sin(Math.PI * t)
     position(v.node, v.current.x, v.current.y, true)
     v.node.style.translate = '0 ' + -v.lift + 'cqw'

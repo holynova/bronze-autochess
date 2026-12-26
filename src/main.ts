@@ -26,7 +26,7 @@ import type { Boon, Kind, Piece, Star } from './model.ts'
 import { parts, type ObjectKey } from './museum.ts'
 import * as panels from './panels.ts'
 import { Playback } from './playback.ts'
-import { practiceGame } from './practice.ts'
+import { practiceGame, squads, type Squad } from './practice.ts'
 import { bench, board, el, grid, hud, img, inspectPiece, practiceDock, shop } from './view.ts'
 
 const SAVE = 'bronze-arena.run.v1'
@@ -51,7 +51,8 @@ function save(key: string, value: string) {
 }
 const seed = () => Math.floor(Math.random() * 4294967296)
 const pageMode = new URLSearchParams(location.search).get('demo')
-const practice = pageMode === '1' || pageMode === '2' || pageMode === '3' ? pageMode : undefined
+const squadKeys = Object.keys(squads) as Squad[]
+const practice = squadKeys.find((k) => k === pageMode)
 let g: Game = practice ? practiceGame(practice) : (decode(load(SAVE)) ?? newGame(seed()))
 let speed = load(SPEED) === '2' ? 2 : 1
 const store = () => {
@@ -138,6 +139,16 @@ function recruit(i: number) {
 type Page = 'menu' | 'reset' | 'book' | 'traits' | 'detail' | 'rival' | 'prize'
 let page: Page | undefined
 let parent: Page | undefined
+let chapterIndex = -1
+let bookScroll = 0
+function openBook(index = -1, scroll = 0) {
+  chapterIndex = index
+  open('book', panels.book(g, !!practice, index))
+  dialog.scrollTop = scroll
+}
+dialog.addEventListener('change', (e) => {
+  if (e.target instanceof HTMLSelectElement && e.target.id === 'era') openBook(Number(e.target.value))
+})
 let resume = false
 let inspected: Kind = 'ding',
   stars: Star = 1
@@ -147,6 +158,7 @@ function show(html: string) {
   dialog.scrollTop = 0
 }
 function open(name: Page, html: string, from?: Page) {
+  if (page === 'book') bookScroll = dialog.scrollTop
   parent = from
   if (!page && playback) {
     resume = !playback.paused
@@ -177,7 +189,7 @@ function close() {
 }
 function back() {
   if (page === 'reset') menu()
-  else if (parent === 'book') open('book', panels.book(g, !!practice))
+  else if (parent === 'book') openBook(chapterIndex, bookScroll)
   else if (parent === 'traits') open('traits', panels.synergies(g))
   else close()
 }
@@ -254,7 +266,7 @@ function runAction(key: string) {
       location.replace(location.pathname)
       return
     case 'switch-practice':
-      location.replace('?demo=' + (practice === '1' ? '2' : practice === '2' ? '3' : '1'))
+      location.replace('?demo=' + squadKeys[(squadKeys.indexOf(practice!) + 1) % squadKeys.length])
       return
     case 'menu':
       menu()
@@ -280,7 +292,7 @@ function runAction(key: string) {
       void audition(actions.prize)
       return
     case 'book':
-      open('book', panels.book(g, !!practice))
+      openBook()
       return
     case 'traits':
       open('traits', panels.synergies(g))
@@ -446,7 +458,12 @@ document.addEventListener('click', (event) => {
   )
     sound.action('tap')
   if (d.action) runAction(d.action)
-  else if (d.metric && playback) playback.setMetric(d.metric)
+  else if (d.era !== undefined) openBook(Number(d.era))
+  else if (d.compare) {
+    inspected = d.compare as Kind
+    stars = g.seen[inspected] ?? 1
+    show(panels.detail(inspected, stars, !!parent, true))
+  } else if (d.metric && playback) playback.setMetric(d.metric)
   else if (d.actor && playback) detail(d.actor as Kind, Number(d.star) as Star)
   else if (d.effect) void audition(effects[d.effect as Kind])
   else if (d.pair) void audition(duos[d.pair as keyof typeof duos])
@@ -511,6 +528,7 @@ document.addEventListener('visibilitychange', () => {
 grid()
 draw()
 phase()
+if (g.phase === 'prepare' && new URLSearchParams(location.search).has('history')) openBook()
 
 type Touch = {
   pointer: number

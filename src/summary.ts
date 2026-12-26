@@ -12,13 +12,14 @@ export function summarize(army: Piece[], events: BattleEvent[], round: number): 
     const h = results.get(k) ?? { kind: k, casts: 0, value: 0 }
     if (e.effect === 'skill') h.casts++
     if (k === 'yi' && e.effect === 'cleanse') h.value += e.amount ?? 0
-    if ((k === 'pan' || k === 'you') && e.effect === 'shield') h.value += e.amount ?? 0
+    if (['pan', 'you', 'bo', 'pushou', 'xiong', 'xiang', 'gou'].includes(k) && e.effect === 'shield')
+      h.value += e.amount ?? 0
     if (k === 'jian' && e.effect === 'reflect') h.value++
-    if ((k === 'gui' || k === 'zhong') && e.effect === 'haste') h.value++
-    if ((k === 'ding' || k === 'li' || k === 'fu' || k === 'he' || k === 'dou') && e.effect === 'heal')
+    if (['gui', 'zhong', 'xue', 'yang'].includes(k) && e.effect === 'haste') h.value++
+    if (['ding', 'li', 'fu', 'he', 'dou', 'lian', 'chan', 'shao', 'ti'].includes(k) && e.effect === 'heal')
       h.value += e.amount ?? 0
     if (
-      ['ge', 'jue', 'zun', 'yan', 'sword', 'gu', 'hu'].includes(k) &&
+      ['fighter', 'mage', 'assassin'].includes(catalog[k].job) &&
       ['hit', 'bolt', 'burn'].includes(e.effect)
     )
       h.value += e.amount ?? 0
@@ -64,6 +65,22 @@ export function describe(h: Highlight) {
       return '熬粥 ' + h.casts + ' 次，回血 +' + n
     case 'fu':
       return '分盛饭食，回血 +' + n
+    case 'gou':
+    case 'bo':
+    case 'pushou':
+    case 'xiong':
+    case 'xiang':
+      return catalog[h.kind].skill + '，护盾 +' + n
+    case 'xue':
+    case 'yang':
+      return catalog[h.kind].skill + '，加速 ' + n + ' 人次'
+    case 'ji':
+      return '举器行礼，全队充能 ' + h.casts + ' 次'
+    case 'chan':
+    case 'lian':
+    case 'shao':
+    case 'ti':
+      return catalog[h.kind].skill + '，回血 +' + n
     default:
       return catalog[h.kind].skill + '，伤害 ' + n
   }

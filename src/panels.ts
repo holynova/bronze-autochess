@@ -1,3 +1,4 @@
+import { chapters, chapterOf, comparisons } from './history.ts'
 import { describe } from './summary.ts'
 import { duet, example } from './interactions.ts'
 import { stats } from './battle.ts'
@@ -8,6 +9,30 @@ import { museum, parts, type ObjectKey } from './museum.ts'
 import { icon, img, jobBadge, portrait, pronunciation, starRow } from './view.ts'
 
 const clues: Record<Kind, string> = {
+  jia: '没有长流，口沿立双柱，哪件酒器可用来温酒？',
+  yue: '像大斧一样有宽刃，也能象征军权的是谁？',
+  shao: '前端凹、后柄长，哪件器物能分汤？',
+  mao: '锋尖顺着长柄向前，能直刺的兵器是哪件？',
+  bo: '哪种悬挂敲击的青铜乐器下口平直？',
+  gou: '以钩首扣住衣带，还用银丝装饰的是谁？',
+  nu: '哪件兵器附件有弯曲的兽颈和错银纹？',
+  ma: '模拟拉车的动物，身体两侧还有挽具痕迹的是谁？',
+  xiong: '沉甸甸的小熊，哪件器物能让席角不翘起来？',
+  lu: '香烟从山峰间的孔洞飘出，哪一件能做到？',
+  lian: '圆筒有盖，可以把梳妆用品收进去的是谁？',
+  yang: '哪件酒器有弯角和四蹄，背上还能装酒？',
+  pushou: '哪件兽面构件装在门上，可以衔住门环？',
+  bixie: '哪只青铜瑞兽背生双翼，名字有驱邪之意？',
+  chan: '背上有疙瘩、后腿弯曲的鎏金小动物是哪件？',
+  jing: '背面有葡萄和走兽，正面磨亮能照人的是谁？',
+  niu: '四肢收在肚下、头顶两角的唐代小铜雕是谁？',
+  xue: '哪件辽代金属随葬品模仿了脚上的穿戴？',
+  yin: '狮子蹲在方座上，底下能留下印文的是谁？',
+  xiang: '哪件有长鼻和六根牙，背上还承托过宝座？',
+  long: '哪面镜背上有两条龙和“至元四年”四个字？',
+  ji: '两头翘起、下有短足，馆方暂定明代的礼器是谁？',
+  ti: '有龙形提梁、带盖又有壶嘴，哪件能提起来倒水？',
+  kou: '上细下宽、下端有圆形透空的近现代服饰配件是哪件？',
   ding: '想架起火来煮一锅肉，选哪件器物？',
   gui: '熟饭装进圆肚子，下面还有圈足。我是谁？',
   yi: '握着鋬，从长长的流倒水洗手。该用谁？',
@@ -47,7 +72,7 @@ export function menu(
   volume: number,
 ) {
   return (
-    heading('器灵争霸 · v0.4.1') +
+    heading('器灵争霸 · v0.5.0') +
     `<div class="inside">
     <div class="subtitle">第 ${g.round} / 10 回合 · ${waves[g.round - 1]}</div>
     <nav class="project-links" aria-label="项目链接"><a href="https://github.com/holynova/bronze-autochess" target="_blank" rel="noopener noreferrer">GitHub 源码 ↗</a><a href="/credits.txt" target="_blank" rel="noopener noreferrer">文物图片来源 ↗</a></nav>
@@ -55,7 +80,7 @@ export function menu(
     ${row('ding', '调整队形', '把鼎、盘放前排，簋、匜放后排。轻点查看，再点收起。拖到空格移动，拖到其他器灵身上交换，也能拖进备战席。')}
     ${row('trophy', '实时排行', '开战后点榜单切换统计。伤害和承伤只算实际扣血，治疗和护盾按实际增加量计算。点头像暂停看技能。')}
     ${row('blades', '击败烈焰方鼎', '开战后自动交锋，超时算负。输掉本回合扣 ' + damageFor(g.round) + ' 生命，下一轮全员复原。守住生命，在第十回合取胜！')}
-    ${row('book', '识器得金币', '隔轮有一道识器题，答对加一金币。图鉴能听音效、看实物。技能、羁绊和拟音是游戏设定。')}
+    ${row('book', '识器得金币', '隔轮有一道识器题，答对加一金币。图鉴按年代看实物。第 5 至 10 回合，开局商店会按年代轮换推荐器灵。技能、羁绊和拟音是游戏设定。')}
     <p class="caption">${saving ? '本机自动保存 · 重开保留图鉴与答题记录' : '本机存储不可用 · 进度仅保留到关闭页面'}</p>
     <label class="volume">音效音量<input id="volume" type="range" min="10" max="100" step="5" value="${Math.round(volume * 100)}"><output for="volume">${Math.round(volume * 100)}%</output></label>
     <div class="inline">${action('mute', muted ? '开启声音' : '静音', 'blue')}${action('names', names ? '隐藏器名' : '显示器名', 'blue')}${action('reset', '重新开局', 'sell')}</div>
@@ -72,23 +97,47 @@ export function confirmation() {
   )
 }
 
-export function book(g: Game, practice = false) {
+export function book(g: Game, practice = false, index = -1) {
+  const card = (
+    k: Kind,
+  ) => `<button class="collect ${!practice && g.seen[k] === 3 ? 'mastered' : g.seen[k] ? '' : 'unseen'}" data-relic="${k}">
+    ${portrait(k)}${jobBadge(k)}<span class="badges">${g.seen[k] ? starRow(g.seen[k]) : practice ? '其他队' : '未招募'}</span>
+    <span class="label">${pronunciation(k)}</span></button>`
+  const chapterList = chapters
+    .map((c, i) => {
+      if (index !== -1 && index !== i) return ''
+      const single = c.pieces.length === 1
+      return `<section class="epoch ${single ? 'single' : ''}">
+   <div class="time-line"><strong>${String(i + 1).padStart(2, '0')} · ${c.era}</strong><span>${c.span}</span></div>
+   <div class="epoch-body">
+   ${single ? card(c.pieces[0]) : ''}
+   <div class="chronicle"><h3>${c.title}</h3><p>${c.story} <a href="${c.source}" target="_blank" rel="noopener noreferrer">${c.reference} ↗</a></p></div>
+   </div>
+   ${single ? '' : `<div class="collection">${c.pieces.map(card).join('')}</div>`}
+   </section>`
+    })
+    .join('')
   return (
     heading('器灵图鉴') +
-    `<div class="inside">
+    `<div class="inside timeline">
     <div class="details-line">${practice ? `本队器灵 ${g.pieces.length} / ${kinds.length} <span>试招期间不计收藏</span>` : `已收集 ${Object.keys(g.seen).length} / ${kinds.length} <span>识器答对 ${g.correct} 题</span>`}</div>
-    <div class="collection">${kinds
-      .map(
-        (
-          k,
-        ) => `<button class="collect ${!practice && g.seen[k] === 3 ? 'mastered' : g.seen[k] ? '' : 'unseen'}" data-relic="${k}">
-    ${portrait(k)}${jobBadge(k)}<span class="badges">${g.seen[k] ? starRow(g.seen[k]) : practice ? '其他队' : '未招募'}</span>
-    <span class="label">${pronunciation(k)}</span></button>`,
-      )
-      .join('')}</div>
+    <nav aria-label="青铜器年代" class="era-nav">
+    <button data-era="${Math.max(-1, index - 1)}" ${index < 0 ? 'disabled' : ''}>${index === 0 ? '全览' : '上一章'}</button>
+    <select id="era" aria-label="选择历史时期"><option value="-1">青铜通史 · 全览</option>
+    ${chapters.map((c, i) => `<option value="${i}" ${index === i ? 'selected' : ''}>${i + 1} · ${c.era}</option>`).join('')}</select>
+    <button data-era="${index === chapters.length - 1 ? -1 : index + 1}">${index < 0 ? '逐章看' : index === chapters.length - 1 ? '全览' : '下一章'}</button></nav>
+    <p class="caption">按代表实物分章 · 器型可能更早出现或沿用多朝</p>
+    ${chapterList}
     <p class="caption">点器灵听音效、看实物 · 三星解锁金框收藏</p>
-    ${practice ? '' : g.victories ? prizeButton() : '<div class="locked">击败第十关首领，解锁方鼎收藏卡</div>'}</div>`
+    ${practice || index !== -1 ? '' : g.victories ? prizeButton() : '<div class="locked">击败第十关首领，解锁方鼎收藏卡</div>'}</div>`
   )
+}
+
+function related(k: Kind) {
+  const others = comparisons.filter((p) => p.includes(k)).map(([a, b]) => (a === k ? b : a))
+  return others.length
+    ? `<div class="compare">比一比 ${others.map((other) => `<button data-compare="${other}">${img(other)}${chapterOf(other).era} · ${catalog[other].name}</button>`).join('')}</div>`
+    : ''
 }
 
 function prizeButton() {
@@ -133,8 +182,8 @@ export function detail(k: Kind, star: Star, back: boolean, photo: boolean) {
     ${soundButton(k)}<div class="subtitle">${a.use} · ${photo ? a.family : a.role}</div>
     ${
       photo
-        ? `<p class="body-text">${a.fact}</p>`
-        : `<div class="numbers">${img('heart')}${s.hp} ${img('blades')}${s.attack} ${img('coin')}${a.cost}</div>
+        ? `<p class="body-text">${a.fact}</p>${related(k)}`
+        : `<div class="relic-date">${museum[k].title} · ${museum[k].date}</div><div class="numbers">${img('heart')}${s.hp} ${img('blades')}${s.attack} ${img('coin')}${a.cost}</div>
     <div class="slate"><h3>${a.skill}</h3><p>${a.info}</p></div>`
     }
     ${action(photo ? 'game-art' : 'photo', photo ? '查看技能' : '看看真器物', 'blue')}</div>`

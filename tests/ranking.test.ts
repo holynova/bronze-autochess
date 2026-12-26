@@ -81,14 +81,15 @@ test('试招覆盖全图鉴，新增器灵可刷出、三合一并读档', () =>
   )
   const shop = newGame(101)
   const offered = new Set()
-  for (let i = 0; i < 100; i++) {
+  for (let i = 0; i < 300; i++) {
     shop.gold = 10
     reroll(shop)
     shop.shop.forEach((o) => offered.add(o.kind))
   }
-  for (const kind of squads['3'].kinds) {
+  for (const kind of kinds) {
     assert(offered.has(kind))
     const g = newGame(98)
+    g.pieces = []
     g.gold = 12
     g.shop = [0, 1, 2].map(() => ({ kind, sold: false }))
     for (let i = 0; i < 3; i++) buy(g, i)

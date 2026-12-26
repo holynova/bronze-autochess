@@ -2,6 +2,150 @@
 
 图鉴照片均缩放并转为 WebP。每幅图沿用各自标明的许可，卡通立绘和音效另行制作。
 
+museum/jia.webp
+青铜斝 · 二里头文化 · 约公元前 1700 至 1500 年
+克利夫兰艺术博物馆 · CC0
+https://www.clevelandart.org/art/1989.150
+https://creativecommons.org/publicdomain/zero/1.0/
+
+museum/yue.webp
+铜钺 · 商代
+克利夫兰艺术博物馆 · CC0
+https://www.clevelandart.org/art/1937.27
+https://creativecommons.org/publicdomain/zero/1.0/
+
+museum/shao.webp
+青铜勺 · 约公元前 1023 至 900 年
+克利夫兰艺术博物馆 · CC0
+https://www.clevelandart.org/art/1924.1031
+https://creativecommons.org/publicdomain/zero/1.0/
+
+museum/mao.webp
+铜矛头 · 周代
+克利夫兰艺术博物馆 · CC0
+https://www.clevelandart.org/art/1955.665
+https://creativecommons.org/publicdomain/zero/1.0/
+
+museum/bo.webp
+青铜镈 · 公元前 5 世纪初
+克利夫兰艺术博物馆 · CC0
+https://www.clevelandart.org/art/1962.44
+https://creativecommons.org/publicdomain/zero/1.0/
+
+museum/gou.webp
+兽首错银带钩 · 约公元前 481 至 400 年
+克利夫兰艺术博物馆 · CC0
+https://www.clevelandart.org/art/1965.29
+https://creativecommons.org/publicdomain/zero/1.0/
+
+museum/nu.webp
+错银弩托 · 公元前 300 至 200 年
+克利夫兰艺术博物馆 · CC0
+https://www.clevelandart.org/art/1947.3
+https://creativecommons.org/publicdomain/zero/1.0/
+
+museum/ma.webp
+铜立马 · 汉代
+克利夫兰艺术博物馆 · CC0
+https://www.clevelandart.org/art/1977.57
+https://creativecommons.org/publicdomain/zero/1.0/
+
+museum/xiong.webp
+鎏金铜熊席镇 · 西汉
+克利夫兰艺术博物馆 · CC0
+https://www.clevelandart.org/art/1994.203
+https://creativecommons.org/publicdomain/zero/1.0/
+
+museum/lu.webp
+铜博山炉 · 公元前 200 至 100 年
+克利夫兰艺术博物馆 · CC0
+https://www.clevelandart.org/art/1986.46
+https://creativecommons.org/publicdomain/zero/1.0/
+
+museum/lian.webp
+鎏金镂空铜奁 · 公元前 100 至公元 100 年
+克利夫兰艺术博物馆 · CC0
+https://www.clevelandart.org/art/1972.44
+https://creativecommons.org/publicdomain/zero/1.0/
+
+museum/yang.webp
+羊形铜尊 · 汉代
+克利夫兰艺术博物馆 · CC0
+https://www.clevelandart.org/art/1925.1181
+https://creativecommons.org/publicdomain/zero/1.0/
+
+museum/pushou.webp
+鎏金兽面铺首 · 6 世纪
+克利夫兰艺术博物馆 · CC0
+https://www.clevelandart.org/art/1930.731
+https://creativecommons.org/publicdomain/zero/1.0/
+
+museum/bixie.webp
+有翼铜辟邪 · 5 世纪
+克利夫兰艺术博物馆 · CC0
+https://www.clevelandart.org/art/1980.184
+https://creativecommons.org/publicdomain/zero/1.0/
+
+museum/chan.webp
+鎏金铜蟾 · 北魏
+克利夫兰艺术博物馆 · CC0
+https://www.clevelandart.org/art/1977.208
+https://creativecommons.org/publicdomain/zero/1.0/
+
+museum/jing.webp
+海兽葡萄镜 · 唐代
+克利夫兰艺术博物馆 · CC0
+https://www.clevelandart.org/art/1995.354
+https://creativecommons.org/publicdomain/zero/1.0/
+
+museum/niu.webp
+鎏金铜卧牛 · 唐代 · 8 世纪
+克利夫兰艺术博物馆 · CC0
+https://www.clevelandart.org/art/1985.74
+https://creativecommons.org/publicdomain/zero/1.0/
+
+museum/xue.webp
+鎏金铜靴 · 辽代
+克利夫兰艺术博物馆 · CC0
+https://www.clevelandart.org/art/2023.97
+https://creativecommons.org/publicdomain/zero/1.0/
+
+museum/yin.webp
+鎏金狮钮印 · 宋代
+克利夫兰艺术博物馆 · CC0
+https://www.clevelandart.org/art/1952.497
+https://creativecommons.org/publicdomain/zero/1.0/
+
+museum/xiang.webp
+鎏金六牙象 · 约 11 世纪
+克利夫兰艺术博物馆 · CC0
+https://www.clevelandart.org/art/1980.24
+https://creativecommons.org/publicdomain/zero/1.0/
+
+museum/long.webp
+双龙莲花纹镜 · 元代 · 1338 年
+克利夫兰艺术博物馆 · CC0
+https://www.clevelandart.org/art/1995.388
+https://creativecommons.org/publicdomain/zero/1.0/
+
+museum/ji.webp
+青铜祭器 · 明代（暂定）
+克利夫兰艺术博物馆 · CC0
+https://www.clevelandart.org/art/1925.791
+https://creativecommons.org/publicdomain/zero/1.0/
+
+museum/ti.webp
+铜提梁壶 · 清代 · 18 至 19 世纪
+克利夫兰艺术博物馆 · CC0
+https://www.clevelandart.org/art/1964.241
+https://creativecommons.org/publicdomain/zero/1.0/
+
+museum/kou.webp
+青铜带扣 · 20 世纪
+克利夫兰艺术博物馆 · CC0
+https://www.clevelandart.org/art/1947.621
+https://creativecommons.org/publicdomain/zero/1.0/
+
 museum/you.webp
 青铜方卣 · 约公元前 1250 至 1046 年
 克利夫兰艺术博物馆 · CC0

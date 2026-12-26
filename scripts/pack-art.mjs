@@ -2,6 +2,10 @@ import sharp from 'sharp'
 import { mkdir } from 'node:fs/promises'
 
 const sheets = {
+  ritual: ['jia', 'yue', 'shao', 'mao', 'bo', 'gou'],
+  han: ['nu', 'ma', 'xiong', 'lu', 'lian', 'yang'],
+  silk: ['pushou', 'bixie', 'chan', 'jing', 'niu', 'xue'],
+  legacy: ['yin', 'xiang', 'long', 'ji', 'ti', 'kou'],
   expanded: ['you', 'sword', 'gu', 'he', 'dou', 'hu'],
   allies: ['ding', 'gui', 'yi', 'pan', 'zun', 'jue'],
   others: ['li', 'yan', 'fu', 'jian', 'zhong', 'ge'],
@@ -29,6 +33,10 @@ const sheets = {
 }
 
 const bounds = {
+  ritual: { columns: [0, 512, 1024, 1536] },
+  han: { columns: [0, 512, 1024, 1536] },
+  silk: { columns: [0, 512, 1024, 1536] },
+  legacy: { columns: [0, 512, 1024, 1536] },
   expanded: { columns: [0, 512, 1024, 1536] },
   allies: { columns: [0, 520, 988, 1536], bottom: [0, 516, 1004, 1536], alphaFloor: 205 },
   others: { columns: [0, 506, 1026, 1536] },
@@ -81,7 +89,7 @@ for (const [sheet, names] of Object.entries(sheets)) {
     if (layout && (x0 === 0 || x1 === w - 1 || y0 === 0 || y1 === h - 1))
       throw Error(name + ' touches a crop boundary')
     // Leave room around the diagonal sword tip at the corner of its alpha bounds.
-    if (sheet === 'expanded') {
+    if (['expanded', 'ritual', 'han', 'silk', 'legacy'].includes(sheet)) {
       x0 -= 5
       y0 -= 5
       x1 += 5

@@ -1,3 +1,4 @@
+import { chapters } from './history.ts'
 import type { Highlight } from './summary.ts'
 import { boons, catalog, salePrice } from './catalog.ts'
 import { kinds, type Kind, type Foe, type Piece, type Star, type Boon } from './model.ts'
@@ -141,7 +142,7 @@ function pick<T>(g: Game, pool: readonly T[]): T {
   return pool[Math.floor(random(g) * pool.length)]
 }
 
-function stock(g: Game) {
+function stock(g: Game, opening = false) {
   const available = kinds.filter((k) => !g.pieces.some((u) => u.kind === k && u.star === 3))
   const owned = available.filter((k) => g.pieces.some((u) => u.kind === k))
   const near = owned.filter((k) => g.pieces.filter((u) => u.kind === k && u.star === 1).length === 2)
@@ -155,6 +156,14 @@ function stock(g: Game) {
           : available
     const fresh = pool.filter((k) => !shop.includes(k))
     shop.push(pick(g, fresh.length ? fresh : available))
+  }
+  // Reserve one opening offer for the era. Paid refreshes still draw from the full roster.
+  if (opening && g.round >= 5) {
+    const era = chapters
+      .filter((c) => c.round === g.round)
+      .flatMap((c) => c.pieces)
+      .filter((k) => available.includes(k))
+    if (era.length && !shop.some((k) => era.includes(k))) shop[2] = pick(g, era)
   }
   g.shop = offers(...shop)
 }
@@ -247,7 +256,7 @@ function advance(g: Game) {
   delete g.question
   delete g.lastWin
   delete g.highlights
-  stock(g)
+  stock(g, true)
   if (g.round === 2) g.shop = offers('ding', 'jue', 'gui')
   if (g.round === 3) g.shop = offers('ge', 'yan', pick(g, ['ding', 'gui'] as const))
   if (g.round === 4) g.shop = offers('yi', 'pan', pick(g, ['li', 'jian'] as const))

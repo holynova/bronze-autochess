@@ -41,6 +41,7 @@ for (const key of [
   'meat',
   'jue',
   'sword',
+  'bixie',
 ]) {
   const sprite = new Image()
   sprite.src = '/art/' + key + '.webp'
@@ -255,6 +256,11 @@ function ribbon(
 
 function boltStyle(f: Flash): Tint {
   switch (f.source.kind) {
+    case 'jia':
+    case 'ma':
+    case 'niu':
+    case 'yin':
+    case 'yue':
     case 'hu':
     case 'red-gu':
     case 'boss':
@@ -263,16 +269,32 @@ function boltStyle(f: Flash): Tint {
     case 'he':
     case 'yi':
     case 'jian':
+    case 'chan':
+    case 'ti':
+    case 'lian':
     case 'pan':
       return 'water'
+    case 'jing':
+    case 'long':
+    case 'lu':
     case 'gu':
     case 'zun':
     case 'red-zun':
     case 'red-zhong':
       return 'arcane'
+    case 'nu':
+    case 'mao':
+    case 'bixie':
+    case 'kou':
+      return 'scarlet'
+    case 'pushou':
+    case 'xiang':
+    case 'bo':
+    case 'xiong':
     case 'yan':
       return 'silver'
     case 'li':
+    case 'shao':
     case 'dou':
     case 'gui':
     case 'fu':
@@ -362,7 +384,7 @@ function rush(ctx: Ctx, f: Flash, t: number) {
 }
 
 function blade(ctx: Ctx, f: Flash, age: number) {
-  const rogue = f.source.kind === 'jue' || f.source.kind === 'sword'
+  const rogue = ['jue', 'sword', 'mao', 'bixie', 'kou'].includes(f.source.kind)
   const { powered, seed, from, to } = f
   const duration = rogue ? 225 : 320
   const t = clamp((age + 78) / duration)
@@ -510,6 +532,11 @@ function cast(ctx: Ctx, f: Flash, age: number) {
   const { x, y, foot, h } = from
   const t = clamp(age / 690)
   switch (kind) {
+    case 'jia':
+    case 'ma':
+    case 'niu':
+    case 'yin':
+    case 'yue':
     case 'hu':
       ring(ctx, x, foot, 6 + 10 * ease(t), 2 + 5 * ease(t), 'fire', t)
       burst(ctx, x, foot, age, 'fire', 'ember', 10, 8, seed)
@@ -526,6 +553,10 @@ function cast(ctx: Ctx, f: Flash, age: number) {
       }
       burst(ctx, x, y, age, 'fire', 'ember', 14, 16, seed)
       break
+    case 'ji':
+    case 'xue':
+    case 'yang':
+    case 'bo':
     case 'zhong':
     case 'red-zhong':
       for (let i = 0; i < 3; i++) {
@@ -555,15 +586,22 @@ function cast(ctx: Ctx, f: Flash, age: number) {
       }
       break
     }
+    case 'shao':
     case 'dou':
     case 'gui':
     case 'fu':
       burst(ctx, x, y - h * 0.26, age, 'gold', 'grain', 10, 7.4, seed)
       break
+    case 'chan':
+    case 'ti':
+    case 'lian':
     case 'pan':
     case 'jian':
       burst(ctx, x, y - h * 0.23, age, 'water', 'drop', 8, 7, seed)
       break
+    case 'jing':
+    case 'long':
+    case 'lu':
     case 'gu':
     case 'zun':
     case 'red-zun':
@@ -595,7 +633,7 @@ export function paintEffect(ctx: Ctx, f: Flash, now: number, reduce: boolean) {
       if (f.landing) rush(ctx, f, ease(t))
       else if (e.effect !== 'hit') projectile(ctx, f, t)
     }
-    if (kind === 'ge' || kind === 'jue' || kind === 'sword') blade(ctx, f, age)
+    if (['ge', 'jue', 'sword', 'mao', 'bixie', 'kou', 'yue'].includes(kind)) blade(ctx, f, age)
     if (age >= 0) impact(ctx, f, age)
     return
   }
@@ -614,7 +652,7 @@ export function paintEffect(ctx: Ctx, f: Flash, now: number, reduce: boolean) {
       if (e.amount) burst(ctx, x, foot - 3, age, 'water', 'mist', 4, 5.6, seed)
       break
     case 'heal':
-      if (kind === 'he' && e.from !== e.to) pour(ctx, f, age)
+      if ((kind === 'he' || kind === 'ti') && e.from !== e.to) pour(ctx, f, age)
       if (kind === 'ding' && e.from !== e.to && t < 0.68) {
         const p = t / 0.68
         const top = { x: from.x, y: from.y - from.h * 0.29 }

@@ -3,6 +3,30 @@ import type { BattleEvent, Effect, Fighter, Foe, Frame, Kind, Match, Piece, Repo
 
 type Profile = [health: number, damage: number, reach: number, attackMs: number, rechargeMs: number]
 const profiles: Record<Kind | Foe, Profile> = {
+  jia: [316, 32, 1.6, 1100, 4550],
+  yue: [345, 38, 1.6, 1160, 4900],
+  shao: [175, 15, 3.5, 1350, 4050],
+  mao: [222, 34, 2.6, 900, 3700],
+  bo: [417, 23, 1.5, 1250, 5400],
+  gou: [187, 18, 3.5, 1300, 4050],
+  nu: [181, 31, 4.3, 1230, 4150],
+  ma: [315, 33, 1.6, 1070, 4200],
+  xiong: [404, 21, 1.6, 1240, 4800],
+  lu: [197, 26, 3.5, 1300, 5550],
+  lian: [202, 18, 3.5, 1320, 4400],
+  yang: [222, 19, 3.5, 1250, 4950],
+  pushou: [430, 23, 1.5, 1200, 4900],
+  bixie: [223, 34, 1.5, 950, 4900],
+  chan: [200, 18, 3.6, 1300, 5050],
+  jing: [215, 32, 3.8, 1190, 4800],
+  niu: [346, 33, 1.5, 1160, 4600],
+  xue: [191, 18, 3.6, 1320, 4950],
+  yin: [326, 33, 1.5, 1100, 4400],
+  xiang: [432, 22, 1.5, 1240, 5650],
+  long: [202, 33, 3.7, 1240, 5050],
+  ji: [221, 17, 3.4, 1320, 5400],
+  ti: [224, 17, 3.4, 1330, 4800],
+  kou: [217, 30, 1.6, 940, 3950],
   ding: [440, 32, 1.5, 1150, 5300],
   gui: [240, 20, 3.2, 1200, 5500],
   yi: [215, 21, 3.6, 1250, 4200],
@@ -288,6 +312,117 @@ export function simulate(match: Match): Report {
         break
       case 'hu':
         damage(u, target, 88 * u.power)
+        stun(u, target)
+        break
+      case 'jia':
+        damage(u, target, 70 * u.power)
+        burn(u, target)
+        break
+      case 'yue':
+        target.shield = 0
+        damage(u, target, 106 * u.power)
+        break
+      case 'shao':
+        for (const v of allies.slice(0, 2)) heal(u, v, 44)
+        break
+      case 'mao': {
+        const second = foes(u)
+          .filter((v) => v !== target)
+          .sort((a, b) => dist(a, target) - dist(b, target))[0]
+        damage(u, target, 71 * u.power)
+        if (second) damage(u, second, 48 * u.power)
+        break
+      }
+      case 'bo':
+        for (const v of group) stun(u, v)
+        protect(u, u, 75)
+        break
+      case 'gou':
+        protect(u, allies[0], 61)
+        haste(u, allies[0])
+        break
+      case 'nu':
+        damage(u, foes(u).at(-1)!, 109 * u.power, 'bolt')
+        break
+      case 'ma':
+        damage(u, target, 78 * u.power)
+        haste(u, u)
+        break
+      case 'xiong': {
+        const near = allies.filter((v) => v !== u).sort((a, b) => dist(u, a) - dist(u, b))[0]
+        protect(u, u, 66)
+        if (near) protect(u, near, 46)
+        break
+      }
+      case 'lu':
+        for (const v of group) {
+          damage(u, v, 39 * u.power, 'bolt')
+          burn(u, v)
+        }
+        break
+      case 'lian':
+        heal(u, allies[0], 58)
+        protect(u, allies[0], 42)
+        break
+      case 'yang':
+        for (const v of allies.sort((a, b) => b.attack - a.attack).slice(0, 2)) {
+          haste(u, v)
+          v.charge = Math.min(1, v.charge + 0.25)
+        }
+        break
+      case 'pushou':
+        protect(u, u, 95)
+        stun(u, target)
+        break
+      case 'bixie': {
+        const strongest = foes(u).sort((a, b) => b.attack - a.attack)[0]
+        const tile = nextTile(strongest, u, army)
+        if (tile && dist(u, strongest) > u.range) Object.assign(u, tile)
+        damage(u, strongest, 97 * u.power)
+        stun(u, strongest)
+        break
+      }
+      case 'chan':
+        heal(u, allies[0], 57)
+        pulses.push({ at: at + 900, from: u, amount: 15 })
+        break
+      case 'jing':
+        damage(u, target, 87 * u.power, 'bolt')
+        u.mirror = true
+        break
+      case 'niu':
+        damage(u, target, 76 * u.power)
+        protect(u, u, 49)
+        break
+      case 'xue':
+        for (const v of allies.sort((a, b) => a.y - b.y).slice(0, 3)) {
+          haste(u, v)
+          v.charge = Math.min(1, v.charge + 0.1)
+        }
+        break
+      case 'yin':
+        damage(u, target, 84 * u.power)
+        target.charge = Math.max(0, target.charge - 0.3)
+        break
+      case 'xiang':
+        protect(u, u, 64)
+        for (const v of allies.filter((v) => v !== u).slice(0, 2)) protect(u, v, 44)
+        break
+      case 'long': {
+        const weakest = foes(u).sort(byWounds)[0]
+        damage(u, weakest, 77 * u.power, 'bolt')
+        const last = foes(u).at(-1)
+        if (last) damage(u, last, 77 * u.power, 'bolt')
+        break
+      }
+      case 'ji':
+        for (const v of allies) v.charge = Math.min(1, v.charge + 0.15)
+        break
+      case 'ti':
+        for (const v of allies.slice(0, 3)) heal(u, v, 40)
+        break
+      case 'kou':
+        damage(u, target, 65 * u.power)
         stun(u, target)
         break
       case 'red-ding':

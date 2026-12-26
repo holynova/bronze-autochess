@@ -26,6 +26,38 @@ export const squads = {
     title: '流霞剑阵',
     guide: '方卣撑盾，壶撞晕敌人，剑追击残血。觚连击，盉和豆照顾队友。',
   },
+  '4': {
+    round: 8,
+    boon: 'music',
+    kinds: ['bo', 'jia', 'yue', 'mao', 'shao', 'gou'],
+    slots: [2, 0, 4, 5, 9, 12],
+    title: '礼乐出征',
+    guide: '镈震晕一片，斝点燃前排。钺破盾，矛连刺，勺和带钩护住伤员。',
+  },
+  '5': {
+    round: 8,
+    boon: 'music',
+    kinds: ['xiong', 'ma', 'yang', 'nu', 'lu', 'lian'],
+    slots: [2, 0, 4, 5, 9, 12],
+    title: '汉风车马',
+    guide: '熊镇撑盾，铜马踏击。弩托瞄准远敌，博山炉点燃一片，奁守护队友。',
+  },
+  '6': {
+    round: 8,
+    boon: 'music',
+    kinds: ['pushou', 'niu', 'bixie', 'jing', 'chan', 'xue'],
+    slots: [2, 0, 4, 5, 9, 12],
+    title: '瑞兽巡门',
+    guide: '铺首锁敌，卧牛顶撞，辟邪扑向强敌。葡萄镜反射攻击，铜蟾疗伤。',
+  },
+  '7': {
+    round: 8,
+    boon: 'music',
+    kinds: ['xiang', 'yin', 'kou', 'long', 'ti', 'ji'],
+    slots: [2, 0, 4, 5, 9, 12],
+    title: '双龙逐珠',
+    guide: '宝象护阵，狮钮印压制充能。双龙镜夹击，提梁壶注水，祭器鼓舞全队。',
+  },
 } as const
 
 export type Squad = keyof typeof squads

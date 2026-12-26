@@ -4,6 +4,7 @@ import type { Kind, Foe, Piece, Fighter } from './model.ts'
 import { squads, type Squad } from './practice.ts'
 import { metrics } from './ranking.ts'
 import { stats } from './battle.ts'
+import { chapterOf } from './history.ts'
 
 export function el<T extends HTMLElement = HTMLElement>(id: string) {
   return document.getElementById(id) as T
@@ -22,7 +23,7 @@ const paths = {
 export const icon = (key: keyof typeof paths) =>
   `<svg viewBox="0 0 24 24" aria-hidden="true" stroke="currentColor" fill="none" stroke-width="2.9" stroke-linecap="round" stroke-linejoin="round"><path d="${paths[key]}"/></svg>`
 export function pronunciation(k: Kind) {
-  return `<b>${catalog[k].name}</b><small>${catalog[k].pinyin}</small>`
+  return `<b class="length-${catalog[k].name.length}">${catalog[k].name}</b><small>${catalog[k].pinyin}</small>`
 }
 export function portrait(k: Kind) {
   return `<span class="portrait ${k} ${catalog[k].job}">${img(k)}</span>`
@@ -68,6 +69,30 @@ export function grid() {
   }).join('')
 }
 const widths: Record<Kind | Foe, number> = {
+  jia: 16,
+  yue: 17,
+  shao: 14.5,
+  mao: 14.7,
+  bo: 18.8,
+  gou: 14,
+  nu: 15,
+  ma: 16.8,
+  xiong: 19,
+  lu: 15.5,
+  lian: 15,
+  yang: 15.5,
+  pushou: 19,
+  bixie: 15,
+  chan: 14.6,
+  jing: 15.6,
+  niu: 17,
+  xue: 14.6,
+  yin: 16,
+  xiang: 19,
+  long: 15.8,
+  ji: 15,
+  ti: 15.5,
+  kou: 14,
   ding: 18.6,
   pan: 18.5,
   jian: 18.5,
@@ -133,6 +158,7 @@ export function board(g: Game, selected = '', practice?: Squad) {
     const badge = node.querySelector('.badges')!
     const tag = document.createElement('b')
     tag.textContent = catalog[p.kind].name
+    tag.className = 'length-' + tag.textContent.length
     badge.prepend(tag)
     if (p.id === selected) node.classList.add('picked')
     group.append(node)
@@ -185,6 +211,19 @@ export function bench(g: Game, selected = '') {
   }
   el('bench').innerHTML = html
 }
+// Short dates for the limited space beside a shop card's purpose.
+const shopDates: Partial<Record<Kind, string>> = {
+  pushou: '6世纪',
+  bixie: '5世纪',
+  chan: '北魏',
+  jing: '唐',
+  niu: '唐',
+  xue: '辽',
+  yin: '宋',
+  xiang: '11世纪',
+  ji: '明？',
+  ti: '清',
+}
 export function shop(g: Game) {
   const cards = g.shop
     .map(({ kind: k, sold }, i) => {
@@ -195,11 +234,14 @@ export function shop(g: Game) {
     </button>`
       const item = catalog[k]
       const merge = willMerge(g, k)
+      const chapter = chapterOf(k)
+      const featured = chapter.round === g.round
+      const era = shopDates[k] ?? chapter.era
       return `<button class="card ${merge ? 'merge' : ''} ${item.cost > g.gold ? 'poor' : ''}" data-shop="${i}" aria-label="购买${item.name}，${classes[item.job]}，${item.cost}金币">
       ${portrait(k)}
       <span class="price">${img('coin')}${item.cost}</span>
       ${merge ? '<span class="up">升星</span>' : jobBadge(k)}
-      <span class="legend"><span class="name">${pronunciation(k)}</span><span class="use">${item.use}</span></span>
+      <span class="legend"><span class="name">${pronunciation(k)}</span><span class="use${featured ? ' featured' : ''}">${featured ? era + '·' : ''}${item.use}</span></span>
     </button>`
     })
     .join('')
